@@ -7,7 +7,7 @@ indexShow()
 ```
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/ana-devel/man/indexShow.png)
 
-In the following example, we retrieve observational data for the recently developed Iberia01 dataset and modelled data from one exemplary EURO-CORDEX in order to calculate the number of **summer days** and compare both datasets. This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
+In the following example, we retrieve observational data for the recently developed Iberia01 dataset and modelled data from one exemplary EURO-CORDEX Regional Climate Model (RCM) in order to calculate the number of **summer days** and compare both datasets. This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
 
 First, observational data are retrieved from the UDG-TAP:
 
