@@ -57,7 +57,7 @@ rcm.data <- udConvertGrid(rcm.data, new.units = "celsius")
 rcm.interp <- interpGrid(rcm.data, new.coordinates = getGrid(ib.data))
 ```
 
-The calculation of threshold-based indices requires some sort of bias correction of model systematic biases. In this case, we simply correct for the monthly mean biases towards the observations:
+The calculation of threshold-based indices requires some sort of bias correction of model systematic biases. In this case, we just correct for the monthly mean biases towards the observations:
 
 ```r
 rcm.bc <- scaleGrid(rcm.interp, ref = ib.data, time.frame = "monthly", type = "center")
