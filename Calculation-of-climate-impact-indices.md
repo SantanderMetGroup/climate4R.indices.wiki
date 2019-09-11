@@ -56,8 +56,17 @@ Calculate the **number of summer days (su)**. By default, the annual value of th
 ib.su <- indexGrid(index.code="TXth", tx=ib.data, th=25)
 rcm.su <- indexGrid(index.code="TXth", tx=rcm.interp, th=25)
 ``` 
-Consider only land gridboxes:
+Consider only land gridboxes (mask sea gridboxes derived from observations):
 ```r
+mask <- suppressMessages(climatology(ib.data))
+mask$Data[!is.na(mask$Data)] <- 1
+time <- getRefDates(ib.su)
+nt <- length(time)
+ls1 <-lapply(1:nt, function(i){
+  timei <-subsetDimension(ib.su, dimension = "time", indices=i)  
+  gridArithmetics(timei, mask, operator = "*")
+})
+ib.su.land <- bindGrid(ls1, dimension = "time")
 
 
 ```
