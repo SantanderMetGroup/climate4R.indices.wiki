@@ -42,7 +42,7 @@ spatialPlot(data4plot, backdrop.theme = "coastline", rev.colors = TRUE, main="Ja
 
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_latlon.png" height="300" />
 
-And the January NAO temporal evaolution:
+And the January NAO temporal evolution:
 
 ```r
 years <- unique(getYearsAsINDEX(NCEP_hgt500_1981_2010))
