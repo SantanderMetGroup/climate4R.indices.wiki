@@ -13,6 +13,6 @@ This wiki provides an up-to-date description of the package functionalities, wit
 4. [Calculation of atmospheric circulation indices](https://github.com/SantanderMetGroup/climate4R.indices/wiki/calculation-of-circulation-indices)
 
 ***
-The development of this package has been partially funded by the Project INDECIS, part of European Research Area for Climate Services Consortium (ERA4CS) with co-funding by the European Union Grant 690462.
+The development of this package has been partially funded by the [Project INDECIS](http://www.indecis.eu/), part of European Research Area for Climate Services Consortium (ERA4CS) with co-funding by the European Union Grant 690462.
 
 ***
