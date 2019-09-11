@@ -23,7 +23,7 @@ library(climate4R.indices)
 First, we load the data, which are included within the package:
 
 ```r
-data("NCEP_hgt500_1981_2010")
+data("NCEP_hgt500_2001_2010")
 ```
 
 Calculation of NAO, EA and PNA for January (season=1):
