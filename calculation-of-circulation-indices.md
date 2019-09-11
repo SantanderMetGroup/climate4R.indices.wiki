@@ -1,5 +1,9 @@
 ### Calculation of circulation indices in a nutshell
 
+***
+This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/), and partially reproduces the analyses undertaken for Deliverable 5.2.
+***
+
 The list of available circulation indices is obtained with `circIndexShow()` and `circIndexGrid` is used to calculate the desired circulation index.
 
 ```r
