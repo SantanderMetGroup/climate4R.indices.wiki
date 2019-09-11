@@ -1,6 +1,11 @@
 ### Calculation of climate impact indices in a nutshell
 
-The list of available climate impact indices is obtained with `indexShow()` and `indexGrid` is used to calculate the desired climate index.
+***
+This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/), and partially reproduces the analyses undertaken for Deliverable 6.2.
+***
+
+
+The list of available climate impact indices is obtained with `indexShow()` and `indexGrid` is used to compute the target climate index.
 
 ```r
 indexShow()
@@ -8,10 +13,7 @@ indexShow()
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/indexShow.png)
 
 #### Example 
-In the following example, we retrieve observational data for the recently developed Iberia01 dataset and modelled data from one exemplary EURO-CORDEX Regional Climate Model (RCM) in order to calculate the **number of summer days** and compare both datasets. All data are remotely retrieved from the University of Cantabria User Data Getaway - Thredds Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
-
-This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
-
+In the following example, we retrieve observational data from the recently developed Iberia01 dataset (Herrera _et al._ 2016; 2019) and modeled data from one exemplary EURO-CORDEX (Jacob _et al._ 2014) Regional Climate Model (RCM) in order to calculate the **number of summer days** and compare both datasets. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R](http://www.meteo.unican.es/climate4r) Framework for climate data access and analysis are used for reading, postprocessing and visualization purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`; see Iturbide _et al._ 2019 and references therein for further details.). 
 
 ```r
 library(loadeR)
@@ -21,14 +23,17 @@ library(convertR)
 library(climate4R.indices)
 
 # UDG-TAP log in
-loginUDG(username = your_user, password = your_password)
+loginUDG(username = "*****", password = "*****")
 ```
 
-First, read observational data and plot the mean of daily maximum temperature :
+First, read observational data (Iberia01) and plot the mean of daily maximum temperature :
 
 ```r
+# URL of the target dataset
 iberiaNcml <- "http://meteo.unican.es/tds5/dodsC/Iberia01/Iberia01_v1.0_010reg_aa_3d.ncml" 
-ib.data <- loadGridData(dataset = iberiaNcml, var = "tasmax", years = seq(1989,2008)) 
+# Loading function:
+ib.data <- loadGridData(dataset = iberiaNcml, var = "tasmax", years = 1989:2008) 
+# Plot climatology:
 spatialPlot(climatology(ib.data), backdrop.theme = "coastline", rev.colors = TRUE)
 ```
 <center>
@@ -55,48 +60,65 @@ rcm.interp <- interpGrid(rcm.data, new.coordinates = getGrid(ib.data))
 The calculation of threshold-based indices requires some sort of bias correction of model systematic biases. In this case, we simply correct for the monthly mean biases towards the observations:
 
 ```r
-rcm.bc <- scaleGrid(rcm.interp, ref=ib.data, time.frame = "monthly", type="center")
+rcm.bc <- scaleGrid(rcm.interp, ref = ib.data, time.frame = "monthly", type = "center")
 ```
 
-Calculate the **number of summer days (su)** (number of days with tasmax > 25ºC). By default, the annual value of the index is calculated (see argument `time.resolution`):
+Calculate the **number of summer days (SU)** (number of days with tasmax > 25ºC). By default, the annual value of the index is calculated (see argument `time.resolution`):
+
 ```r
-ib.su <- indexGrid(index.code="TXth", tx=ib.data, th=25)
-rcm.su <- indexGrid(index.code="TXth", tx=rcm.bc, th=25)
+ib.su <- indexGrid(index.code = "TXth", tx = ib.data, th = 25)
+rcm.su <- indexGrid(index.code= "TXth", tx = rcm.bc, th = 25)
 ``` 
 
 Consider only land gridboxes (mask sea gridboxes derived from observations):
+
 ```r
 mask <- suppressMessages(climatology(ib.data))
 mask$Data[!is.na(mask$Data)] <- 1
 time <- getRefDates(ib.su)
 nt <- length(time)
-ls1 <-lapply(1:nt, function(i){
-  timei <-subsetDimension(ib.su, dimension = "time", indices=i)  
+ls1 <-lapply(1:nt, function(i) {
+  timei <-subsetDimension(ib.su, dimension = "time", indices = i)  
   gridArithmetics(timei, mask, operator = "*")
 })
 ib.su.land <- bindGrid(ls1, dimension = "time")
 ls2 <-lapply(1:nt, function(i){
-  timei <-subsetDimension(rcm.su, dimension = "time", indices=i)  
+  timei <-subsetDimension(rcm.su, dimension = "time", indices = i)  
   gridArithmetics(timei, mask, operator = "*")
 })
 rcm.su.land <- bindGrid(ls2, dimension = "time")
 ```
 
 Plot multi-year mean values of **summer days**:
+
 ```r
 spatialPlot(climatology(makeMultiGrid(ib.su.land,rcm.su.land, spatial.tolerance = 0.1)), 
-            backdrop.theme = "coastline", color.theme= "YlOrRd", at= seq(0,150,5), 
-            set.min=0, set.max = 150, names.attr=c("OBS", "RCM"), as.table=TRUE)
+            backdrop.theme = "coastline", color.theme= "YlOrRd", at= seq(0, 150, 5), 
+            set.min = 0, set.max = 150, names.attr = c("OBS", "RCM"), as.table = TRUE)
 ```
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_clim_su.png" height="250" />
 
 Calculate and plot mean biases: 
+
 ```r
-bias <- gridArithmetics(climatology(rcm.su.land), climatology(ib.su.land), operator="-")
-spatialPlot(bias, backdrop.theme="coastline", set.min=-15, set.max=15, at=seq(-15,15), rev.colors = TRUE)
+bias <- gridArithmetics(climatology(rcm.su.land), climatology(ib.su.land), operator = "-")
+spatialPlot(bias, backdrop.theme = "coastline", set.min = -15, set.max = 15, at = seq(-15, 15), rev.colors = TRUE)
 ```
 
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_bias.png" height="250" />
+
+
+# References
+
+Herrera, S., Fernández, J., Gutiérrez, J.M., 2016. Update of the Spain02 gridded observational dataset for EURO-CORDEX evaluation: assessing the effect of the interpolation methodology. International Journal of Climatology 36, 900–908. https://doi.org/10.1002/joc.4391
+
+Herrera, S., Cardoso, R.M., Soares, P.M.M., Espírito-Santo, F., Viterbo, P., Gutiérrez, J.M., 2019. Iberia01: A new gridded dataset of daily precipitation and temperatures over Iberia. Earth Syst. Sci. Data Discuss. 1–16. https://doi.org/10.5194/essd-2019-95
+
+Iturbide, M., Bedia, J., Herrera, S., Baño-Medina, J., Fernández, J., Frías, M.D., Manzanas, R., San-Martín, D., Cimadevilla, E., Cofiño, A.S., Gutiérrez, J.M., 2019. The R-based climate4R open framework for reproducible climate data access and post-processing. Environmental Modelling & Software 111, 42–54. https://doi.org/10.1016/j.envsoft.2018.09.009
+
+Jacob, D., Petersen, J., Eggert, B., Alias, A., Christensen, O.B., Bouwer, L.M., Braun, A., Colette, A., Déqué, M., Georgievski, G., Georgopoulou, E., Gobiet, A., Menut, L., Nikulin, G., Haensler, A., Hempelmann, N., Jones, C., Keuler, K., Kovats, S., Kröner, N., Kotlarski, S., Kriegsmann, A., Martin, E., Meijgaard, E. van, Moseley, C., Pfeifer, S., Preuschmann, S., Radermacher, C., Radtke, K., Rechid, D., Rounsevell, M., Samuelsson, P., Somot, S., Soussana, J.-F., Teichmann, C., Valentini, R., Vautard, R., Weber, B., Yiou, P., 2014. EURO-CORDEX: new high-resolution climate change projections for European impact research. Reg Environ Change 14, 563–578. https://doi.org/10.1007/s10113-013-0499-2
+
+
 
 ```r
 > sessionInfo()
