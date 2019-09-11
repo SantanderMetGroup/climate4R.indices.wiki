@@ -108,7 +108,7 @@ spatialPlot(bias, backdrop.theme = "coastline", set.min = -15, set.max = 15, at 
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_bias.png" height="250" />
 
 
-# References
+### References
 
 Herrera, S., Fernández, J., Gutiérrez, J.M., 2016. Update of the Spain02 gridded observational dataset for EURO-CORDEX evaluation: assessing the effect of the interpolation methodology. International Journal of Climatology 36, 900–908. https://doi.org/10.1002/joc.4391
 
@@ -118,7 +118,7 @@ Iturbide, M., Bedia, J., Herrera, S., Baño-Medina, J., Fernández, J., Frías, 
 
 Jacob, D., Petersen, J., Eggert, B., Alias, A., Christensen, O.B., Bouwer, L.M., Braun, A., Colette, A., Déqué, M., Georgievski, G., Georgopoulou, E., Gobiet, A., Menut, L., Nikulin, G., Haensler, A., Hempelmann, N., Jones, C., Keuler, K., Kovats, S., Kröner, N., Kotlarski, S., Kriegsmann, A., Martin, E., Meijgaard, E. van, Moseley, C., Pfeifer, S., Preuschmann, S., Radermacher, C., Radtke, K., Rechid, D., Rounsevell, M., Samuelsson, P., Somot, S., Soussana, J.-F., Teichmann, C., Valentini, R., Vautard, R., Weber, B., Yiou, P., 2014. EURO-CORDEX: new high-resolution climate change projections for European impact research. Reg Environ Change 14, 563–578. https://doi.org/10.1007/s10113-013-0499-2
 
-
+### Session information
 
 ```r
 > sessionInfo()
