@@ -7,7 +7,7 @@ indexShow()
 ```
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/ana-devel/man/example/indexShow.png)
 
-## Example 
+#### Example 
 In the following example, we retrieve observational data for the recently developed Iberia01 dataset and modelled data from one exemplary EURO-CORDEX Regional Climate Model (RCM) in order to calculate the **number of summer days** and compare both datasets. All data are remotely retrieved from the University of Cantabria User Data Getaway - Thredds Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
 
 This intercomparison exercise has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
@@ -44,17 +44,17 @@ spatialPlot(climatology(rcm.data), rev.colors = TRUE)
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/ana-devel/man/example/spatialPlot_tasmax_rcm.png)
 
 
-For consistency with the observations, unit transformation and interpolation into the observed grid is performed:
+For consistency with the observations, unit transformation and interpolation into the observed grid are performed:
 
 ```r
 rcm.data <- udConvertGrid(rcm.data, new.units = "celsius")
 rcm.interp <- interpGrid(rcm.data, new.coordinates = getGrid(ib.data))
 ```
 
-Calculate the **number of summer days (su)**. By default, the annual value of the index in calculated:
+Calculate the **number of summer days (su)**. By default, the annual value of the index is calculated (see argument `time.resolution`):
 ```r
-ib.su <- indexGrid(index.code="TXth", tx=ib.data, index.arg.list = list(th=25))
-rcm.su <- indexGrid(index.code="TXth", tx=rcm.interp, index.arg.list = list(th=25))
+ib.su <- indexGrid(index.code="TXth", tx=ib.data, th=25)
+rcm.su <- indexGrid(index.code="TXth", tx=rcm.interp, th=25)
 ``` 
 Consider only land gridboxes:
 ```r
