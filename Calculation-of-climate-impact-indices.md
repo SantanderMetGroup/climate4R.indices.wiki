@@ -31,8 +31,9 @@ iberiaNcml <- "http://meteo.unican.es/tds5/dodsC/Iberia01/Iberia01_v1.0_010reg_a
 ib.data <- loadGridData(dataset = iberiaNcml, var = "tasmax", years = seq(1989,2008)) 
 spatialPlot(climatology(ib.data), backdrop.theme = "coastline", rev.colors = TRUE)
 ```
-![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_tasmax_obs.png)
-
+<center>
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_tasmax_obs.png" height="250" />
+</center>
 
 Second, RCM data for RACMO22E (ERA-Interim-driven run) are loaded:
 ```r
@@ -41,7 +42,7 @@ rcm.data <- loadGridData(dataset = rcmNcml, var = "tasmax", lonLim = c(-9.5, 4.3
 spatialPlot(climatology(rcm.data), rev.colors = TRUE)
 ```
 
-![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_tasmax_rcm.png)
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_tasmax_rcm.png" height="250" />
 
 
 For consistency with the observations, unit transformation and interpolation into the observed grid are performed:
@@ -87,7 +88,7 @@ spatialPlot(climatology(makeMultiGrid(ib.su.land,rcm.su.land, spatial.tolerance 
             backdrop.theme = "coastline", color.theme= "YlOrRd", at= seq(0,150,5), 
             set.min=0, set.max = 150, names.attr=c("OBS", "RCM"), as.table=TRUE)
 ```
-![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_clim_su.png)
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_clim_su.png" height="250" />
 
 Calculate and plot mean biases: 
 ```r
@@ -95,7 +96,7 @@ bias <- gridArithmetics(climatology(rcm.su.land), climatology(ib.su.land), opera
 spatialPlot(bias, backdrop.theme="coastline", set.min=-15, set.max=15, at=seq(-15,15), rev.colors = TRUE)
 ```
 
-![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_bias.png)
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_bias.png" height="250" />
 
 ```r
 > sessionInfo()
@@ -137,3 +138,5 @@ loaded via a namespace (and not attached):
 [37] RCurl_1.95-4.12         easyVerification_0.4.4  kohonen_3.0.8          
 [40] verification_1.42       RcppEigen_0.3.3.5.0     zoo_1.8-6 
 ``` 
+
+[<-- Home page of the Wiki](https://github.com/SantanderMetGroup/climate4R.indices/wiki)
