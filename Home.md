@@ -3,7 +3,7 @@
 
 **climate4R.indices** is an R package that allows the calculation of climate indices, spanning climate impact indices and teleconnection indices.
 
-This package is part of the [climate4R bundle](http://www.meteo.unican.es/climate4r), formed by `loadeR`, `transformeR`, `downscaleR` and `visualizeR`.
+This package is part of the [climate4R](http://www.meteo.unican.es/climate4r) Framewrok for climate data access and analysis.
 
 This wiki provides an up-to-date description of the package functionalities, with some worked examples:
 
