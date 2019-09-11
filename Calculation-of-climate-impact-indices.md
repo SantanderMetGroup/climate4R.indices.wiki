@@ -51,3 +51,14 @@ rcm.data <- udConvertGrid(rcm.data, new.units = "celsius")
 rcm.interp <- interpGrid(rcm.data, new.coordinates = getGrid(ib.data))
 ```
 
+Calculate the **number of summer days (su)**. By default, the annual value of the index in calculated:
+```r
+ib.su <- indexGrid(index.code="TXth", tx=ib.data, index.arg.list = list(th=25))
+rcm.su <- indexGrid(index.code="TXth", tx=rcm.interp, index.arg.list = list(th=25))
+``` 
+Consider only land gridboxes:
+```r
+
+
+```
+
