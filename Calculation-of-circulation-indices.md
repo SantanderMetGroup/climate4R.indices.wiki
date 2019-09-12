@@ -43,16 +43,18 @@ cpc.indices <- circIndexGrid(zg=NCEP_hgt500, index.code = c("NAO", "EA","PNA"), 
 ```
 The result is a list of teleconnection indices (NAO, EA and PNA in this example), including results for ensemble members (list of same length as number of members or 1 for reanalysis data) and for each month (argument `season`). For each teleconnection index (and member and season) there is a `pattern` (spatial distribution) and `index` (temporal evolution). Some additional arguments provide spatial or temporal correlation with the CPC original indices (see argument `match`).
 
-As an example, the NAO spatial distribution:
+Plot the spatial distribution of the three calculated indices:
 ```r
-data4plot <- NCEP_hgt500
-data4plot$Data <- cpc.indices$NAO[[1]]$Month_1$pattern # Example for NAO
-spatialPlot(data4plot, backdrop.theme = "coastline", rev.colors = TRUE, main="January NAO (1950-2010)")
+nao <- pattern2grid(pattern, coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates, index.code="NAO")
+ea <- pattern2grid(pattern, coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates, index.code="EA")
+pna <- pattern2grid(pattern, coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates, index.code="PNA")
+
+spatialPlot(makeMultiGrid(nao, ea, pna), backdrop.theme = "coastline", rev.colors = TRUE, as.table=TRUE)
 ```
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_Jan.png" height="200" />
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_3tele.png" height="200" />
 
-And the January NAO temporal evolution:
+Plot the January NAO temporal evolution:
 
 ```r
 years <- unique(getYearsAsINDEX(NCEP_hgt500))
