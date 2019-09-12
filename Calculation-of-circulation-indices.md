@@ -50,7 +50,7 @@ data4plot$Data <- cpc.indices$NAO[[1]]$Month_1$pattern # Example for NAO
 spatialPlot(data4plot, backdrop.theme = "coastline", rev.colors = TRUE, main="January NAO (1950-2010)")
 ```
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_Jan.png" height="400" />
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_Jan.png" height="200" />
 
 And the January NAO temporal evolution:
 
