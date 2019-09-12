@@ -31,7 +31,7 @@ First, we retrieve monthly mean data of geopotential height at 500hPa from the N
 
 ```r
 dataset <- "http://meteo.unican.es/tds5/dodsC/ncepReanalysis1/ncepReanalysis1_4xDaily.ncml"
-var <- "hgt@500" # as in the inventory (ncml)
+var <- "hgt@500" 
 lonLim <- c(-180,180)
 latLim <- c(20,90)
 NCEP_hgt500 <- loadGridData(dataset = dataset, var = var,lonLim = lonLim, latLim =latLim, years = seq(1950,2010), time="DD", aggr.d="mean", aggr.m="mean") 
