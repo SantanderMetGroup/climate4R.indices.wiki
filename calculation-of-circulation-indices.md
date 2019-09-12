@@ -41,7 +41,7 @@ We calculate NAO, EA and PNA for January (season=1):
 ```r
 cpc.indices <- circIndexGrid(zg=NCEP_hgt500, index.code = c("NAO", "EA","PNA"), season=1)
 ```
-The result is a list of teleconnection indices (NAO, EA and PNA in this example), including results for ensemble members (list of same length as number of members or 1 for reanalysis data) and for each month (argument `season`). For each teleconnection index (and member and season) there is a `pattern` (spatial distribution) and `index` (temporal evolution).
+The result is a list of teleconnection indices (NAO, EA and PNA in this example), including results for ensemble members (list of same length as number of members or 1 for reanalysis data) and for each month (argument `season`). For each teleconnection index (and member and season) there is a `pattern` (spatial distribution) and `index` (temporal evolution). Some additional arguments provide spatial or temporal correlation with the CPC original indices (see argument `match`).
 
 As an example, the NAO spatial distribution:
 ```r
@@ -76,7 +76,7 @@ We can compare results with the NAO index obtained from the [CPC](https://www.cp
 cpc.tele <- read.tele()
 ind.years <- which(cpc.tele$Month==1 & cpc.tele$Year <=2010)
 nao.cpc <- cpc.tele$NAO[ind.years]
-# add CPC-NAO
+# add CPC-NAO to plot
 par(new=T)
 plot(years, nao.cpc, ty="l", lty=2, col="grey", ylim=c(-2.5,2), ylab=NA, xlab=NA)
 ```
