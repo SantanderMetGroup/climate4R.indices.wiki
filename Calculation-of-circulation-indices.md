@@ -52,7 +52,7 @@ pna <- pattern2grid(pattern, coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Date
 spatialPlot(makeMultiGrid(nao, ea, pna), backdrop.theme = "coastline", rev.colors = TRUE, as.table=TRUE)
 ```
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_3tele.png" height="200" />
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_3tele.png" height="400" />
 
 Plot the January NAO temporal evolution:
 
