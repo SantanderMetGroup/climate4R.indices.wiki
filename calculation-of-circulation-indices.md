@@ -12,7 +12,7 @@ circIndexShow()
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/circIndexShow.png)
 
 #### Example 
-In the following example, we use geopotential height at 500hPa from the NCEP1 Reanalysis to obtain the CPC teleconnection indices. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
+In the following example, we use geopotential height at 500hPa from the NCEP1 Reanalysis in order to obtain the CPC teleconnection indices. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
 
 This work has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
 
@@ -37,36 +37,51 @@ latLim <- c(20,90)
 NCEP_hgt500 <- loadGridData(dataset = dataset, var = var,lonLim = lonLim, latLim =latLim, years = seq(1950,2010), time="DD", aggr.d="mean", aggr.m="mean") 
 ```
 
-Calculation of NAO, EA and PNA for January (season=1):
+We calculate NAO, EA and PNA for January (season=1):
 ```r
-cpc.indices <- circIndexGrid(zg=NCEP_hgt500_1981_2010, index.code = c("NAO", "EA","PNA"), season=1)
+cpc.indices <- circIndexGrid(zg=NCEP_hgt500, index.code = c("NAO", "EA","PNA"), season=1)
 ```
-The result is a list of teleconnection indices (NAO, EA and PNA), in which there is a list with `pattern` (spatial distribution) and `index` (temporal evolution) of the index.
+The result is a list of teleconnection indices (NAO, EA and PNA in this example), including results for ensemble members (list of same length as number of members or 1 for reanalysis data) and for each month (argument `season`). For each teleconnection index (and member and season) there is a `pattern` (spatial distribution) and `index` (temporal evolution).
 
 As an example, the NAO spatial distribution:
 ```r
-# to be updated to polar stereographic projection
-data4plot <- NCEP_hgt500_1981_2010
-data4plot$Data <- cpc.indices$NAO[[1]]$pattern # Example for NAO
-spatialPlot(data4plot, backdrop.theme = "coastline", rev.colors = TRUE, main="January NAO (1981-2010)") 
+data4plot <- NCEP_hgt500
+data4plot$Data <- cpc.indices$NAO[[1]]$Month_1$pattern # Example for NAO
+spatialPlot(data4plot, backdrop.theme = "coastline", rev.colors = TRUE, main="January NAO (1950-2010)")
 ```
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_latlon.png" height="300" />
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_Jan.png" height="300" />
 
 And the January NAO temporal evolution:
 
 ```r
-years <- unique(getYearsAsINDEX(NCEP_hgt500_1981_2010))
-plot(years, cpc.indices$NAO[[1]]$index, ty = 'l', ylab = "NAO Index", xlab = "year")
-pos <- which(cpc.indices$NAO[[1]]$index > 0) ## Index of positive years
-neg <- setdiff(1:length(cpc.indices$NAO[[1]]$index), pos) ## Index of negative years
-points(years[pos], cpc.indices$NAO[[1]]$index[pos], pch = 19, col = "red")
-points(years[neg], cpc.indices$NAO[[1]]$index[neg], pch = 19, col = "blue")
+years <- unique(getYearsAsINDEX(NCEP_hgt500))
+plot(years, cpc.indices$NAO[[1]]$Month_1$index, ty = 'l', ylab = "NAO Index", xlab = "year", ylim=c(-2.5,2))
+pos <- which(cpc.indices$NAO[[1]]$Month_1$index > 0) ## Index of positive years
+neg <- setdiff(1:length(cpc.indices$NAO[[1]]$Month_1$index), pos) ## Index of negative years
+points(years[pos], cpc.indices$NAO[[1]]$Month_1$index[pos], pch = 19, col = "red")
+points(years[neg], cpc.indices$NAO[[1]]$Month_1$index[neg], pch = 19, col = "blue")
 abline(h = 0, lty = 3)
+legend("bottomright", legend = c("PC-based", "CPC"), col = c("black", "grey"), 
+       lty = c(1,2), cex = 0.7, bty="n")
 title(main = "January NAO Index ")
 ```
 
-<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_nao_ts.png" height="250" />
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/ts_NAO_PCs.png" height="250" />
+
+
+We can compare results with the NAO index obtained from the [CPC](https://www.cpc.ncep.noaa.gov/data/teledoc/telecontents.shtml):
+
+```r
+cpc.tele <- read.tele()
+ind.years <- which(cpc.tele$Month==1 & cpc.tele$Year <=2010)
+nao.cpc <- cpc.tele$NAO[ind.years]
+# add CPC-NAO
+par(new=T)
+plot(years, nao.cpc, ty="l", lty=2, col="grey", ylim=c(-2.5,2), ylab=NA, xlab=NA)
+```
+
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/ts_NAO_Jan.png" height="250" />
 
 
 ```r
