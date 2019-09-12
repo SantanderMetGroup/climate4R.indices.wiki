@@ -12,7 +12,7 @@ circIndexShow()
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/circIndexShow.png)
 
 #### Example 
-In the following example, we use geopotential height at 500hPa from the NCEP1 Reanalysis to obtain the CPC teleconnection indices. Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
+In the following example, we use geopotential height at 500hPa from the NCEP1 Reanalysis to obtain the CPC teleconnection indices. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
 
 This work has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
 
@@ -22,12 +22,19 @@ library(loadeR)
 library(transformeR)
 library(visualizeR)
 library(climate4R.indices)
+
+# UDG-TAP log in
+loginUDG(username = "*****", password = "*****")
 ```
 
-First, we load the data, which are included within the package:
+First, we retrieve monthly mean data of geopotential height at 500hPa from the NCEP Reanalysis 1.
 
 ```r
-data("NCEP_hgt500_2001_2010")
+dataset <- "http://meteo.unican.es/tds5/dodsC/ncepReanalysis1/ncepReanalysis1_4xDaily.ncml"
+var <- "hgt@500" # as in the inventory (ncml)
+lonLim <- c(-180,180)
+latLim <- c(20,90)
+NCEP_hgt500 <- loadGridData(dataset = dataset, var = var,lonLim = lonLim, latLim =latLim, years = seq(1950,2010), time="DD", aggr.d="mean", aggr.m="mean") 
 ```
 
 Calculation of NAO, EA and PNA for January (season=1):
