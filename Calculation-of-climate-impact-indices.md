@@ -1,5 +1,9 @@
 ### Calculation of climate impact indices in a nutshell
 
+***
+The following example has been developed in the framework of the [INDECIS project](http://www.indecis.eu/), and partially reproduces the analyses undertaken for Deliverable 6.2.
+***
+
 The list of available climate impact indices is obtained with `indexShow()` and `indexGrid` is used to compute the target climate index.
 
 ```r
@@ -9,9 +13,7 @@ indexShow()
 
 #### Example 
 
-***
-The following example has been developed in the framework of the [INDECIS project](http://www.indecis.eu/), and partially reproduces the analyses undertaken for Deliverable 6.2.
-***
+
 
 
 In the following example, we retrieve observational data from the recently developed Iberia01 dataset (Herrera _et al._ 2016; 2019) and modeled data from one exemplary EURO-CORDEX (Jacob _et al._ 2014) Regional Climate Model (RCM) in order to calculate the **number of summer days** and compare both datasets. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R](http://www.meteo.unican.es/climate4r) Framework for climate data access and analysis are used for reading, postprocessing and visualization purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`; see Iturbide _et al._ 2019 and references therein for further details.). 
