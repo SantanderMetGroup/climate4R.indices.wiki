@@ -11,7 +11,7 @@ circIndexShow()
 ```
 ![](https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/circIndexShow.png)
 
-#### Example 
+#### Example 1
 In the following example, we use geopotential height at 500hPa from the NCEP1 Reanalysis in order to obtain the CPC teleconnection indices. All data are remotely retrieved from the University of Cantabria User Data Gateway, after login through the THREDDS Access Portal [UDG-TAP](http://meteo.unican.es/udg-tap/home). Note that other libraries from the [climate4R bundle](http://www.meteo.unican.es/climate4r) are used for reading and postprocessing purposes (`loadeR`, `transformeR`, `convertR`, `visualizeR`). 
 
 This work has been developed in the framework of the [INDECIS project](http://www.indecis.eu/).
@@ -126,5 +126,43 @@ loaded via a namespace (and not attached):
 [37] RCurl_1.95-4.12         easyVerification_0.4.4  kohonen_3.0.8          
 [40] verification_1.42       RcppEigen_0.3.3.5.0     zoo_1.8-6 
 ``` 
+
+***
+
+#### Example 2: Lamb Weather Types
+
+Weather types (WTs) form one of the basic methods of classifying atmospheric circulation patterns in synoptic
+climatology, and one of the best known and most analysed WTs is the Lamb Weather Types (LWTs) developed for the British Isles by Lamb (1972)[1]. It is applied to daily sea level pressure and it is classed into one of 27 types. 
+
+In the following example, we use daily sea level pressure from the NCEP1 Reanalysis on 2001-2010 period, which is included on this package, in order to obtain the LWTs using `circIndexGrid`. 
+
+
+```r
+data(NCEP_slp_2001_2010)
+lamb.wt <- circIndexGrid(psl = NCEP_slp_2001_2010, index.code = "WT.LAMB")
+  # Performing clustering for variable slp
+  # Calculating weather types from seasons: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 
+```
+
+
+The result is a list with LWTs index including results for ensemble members (list of same length as number of members or 1 for reanalysis data). There is a `pattern` (spatial distribution for all the 27 WTs) and `index` (temporal allocation to one of the 27 WTs).
+
+
+Plot the spatial distribution of the LWTs:
+
+
+```r
+lamb2plot <- pattern2grid(lamb.wt, index.code = "lamb", coords = NCEP_slp_2001_2010$xyCoords, dates = NCEP_slp_2001_2010$Dates)
+  # Warning message:
+  # Argument 'members' was ignored: Input grid is not a multimember grid object
+spatialPlot(lamb2plot, backdrop.theme = "coastline", rev.colors = T, as.table= TRUE, main = "Lamb Weather Types")
+```
+
+
+<img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/juan-devel/man/example/lambWT.png" height="600" />
+
+
+
+> [1] Jones, P. D., Harpham, C., & Briffa, K. R. (2013). Lamb weather types derived from reanalysis products. International Journal of Climatology, 33(5), 1129-1139.
 
 [<-- Home page of the Wiki](https://github.com/SantanderMetGroup/climate4R.indices/wiki)
