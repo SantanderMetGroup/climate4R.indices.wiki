@@ -45,9 +45,9 @@ The result is a list of teleconnection indices (NAO, EA and PNA in this example)
 
 Plot the spatial distribution of the three calculated indices:
 ```r
-nao <- pattern2grid(pattern, index.code="NAO", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
-ea <- pattern2grid(pattern, index.code="EA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
-pna <- pattern2grid(pattern, index.code="PNA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
+nao <- pattern2grid(cpc.indices, index.code="NAO", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
+ea <- pattern2grid(cpc.indices, index.code="EA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
+pna <- pattern2grid(cpc.indices, index.code="PNA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
 
 spatialPlot(makeMultiGrid(nao, ea, pna), backdrop.theme = "coastline", rev.colors = TRUE, as.table=TRUE)
 ```
