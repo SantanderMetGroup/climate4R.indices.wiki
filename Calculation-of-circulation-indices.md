@@ -32,24 +32,26 @@ First, we retrieve monthly mean data of geopotential height at 500hPa from the N
 ```r
 dataset <- "http://meteo.unican.es/tds5/dodsC/ncepReanalysis1/ncepReanalysis1_4xDaily.ncml"
 var <- "hgt@500" 
-lonLim <- c(-180,180)
-latLim <- c(20,90)
-NCEP_hgt500 <- loadGridData(dataset = dataset, var = var,lonLim = lonLim, latLim =latLim, years = seq(1950,2010), time="DD", aggr.d="mean", aggr.m="mean") 
+lonLim <- c(-180, 180)
+latLim <- c(20, 90)
+NCEP_hgt500 <- loadGridData(dataset = dataset, var = var, lonLim = lonLim, latLim = latLim, years = seq(1950, 2010), time = "DD", aggr.d = "mean", aggr.m = "mean") 
 ```
 
-We calculate NAO, EA and PNA for January (season=1):
+We calculate NAO, EA and PNA for January (`season = 1`):
 ```r
-cpc.indices <- circIndexGrid(zg=NCEP_hgt500, index.code = c("NAO", "EA","PNA"), season=1)
+cpc.indices <- circIndexGrid(zg = NCEP_hgt500, index.code = c("NAO", "EA", "PNA"), season = 1)
 ```
 The result is a list of teleconnection indices (NAO, EA and PNA in this example), including results for ensemble members (list of same length as number of members or 1 for reanalysis data) and for each month (argument `season`). For each teleconnection index (and member and season) there is a `pattern` (spatial distribution) and `index` (temporal evolution). Some additional arguments provide spatial or temporal correlation with the CPC original indices (see argument `match`).
 
 Plot the spatial distribution of the three calculated indices:
-```r
-nao <- pattern2grid(cpc.indices, index.code="NAO", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
-ea <- pattern2grid(cpc.indices, index.code="EA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
-pna <- pattern2grid(cpc.indices, index.code="PNA", coords=NCEP_hgt500$xyCoords, dates=NCEP_hgt500$Dates)
 
-spatialPlot(makeMultiGrid(nao, ea, pna), backdrop.theme = "coastline", rev.colors = TRUE, as.table=TRUE)
+```r
+reference.coords <- getCoordinates(NCEP_hgt500$xyCoords)
+nao <- pattern2grid(cpc.indices, index.code="NAO", coords = reference.coords, dates = NCEP_hgt500$Dates)
+ea <- pattern2grid(cpc.indices, index.code="EA", coords = reference.coords, dates = NCEP_hgt500$Dates)
+pna <- pattern2grid(cpc.indices, index.code="PNA", coords = NCEP_hgt500$xyCoords, dates = NCEP_hgt500$Dates)
+
+spatialPlot(makeMultiGrid(nao, ea, pna), backdrop.theme = "coastline", rev.colors = TRUE, as.table = TRUE)
 ```
 
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/spatialPlot_3tele.png" height="400" />
@@ -58,7 +60,7 @@ Plot the January NAO temporal evolution:
 
 ```r
 years <- unique(getYearsAsINDEX(NCEP_hgt500))
-plot(years, cpc.indices$NAO[[1]]$Month_1$index, ty = 'l', ylab = "NAO Index", xlab = "year", ylim=c(-2.5,2))
+plot(years, cpc.indices$NAO[[1]]$Month_1$index, ty = 'l', ylab = "NAO Index", xlab = "year", ylim = c(-2.5,2))
 pos <- which(cpc.indices$NAO[[1]]$Month_1$index > 0) ## Index of positive years
 neg <- setdiff(1:length(cpc.indices$NAO[[1]]$Month_1$index), pos) ## Index of negative years
 points(years[pos], cpc.indices$NAO[[1]]$Month_1$index[pos], pch = 19, col = "red")
@@ -76,11 +78,11 @@ We can compare results with the NAO index obtained from the [CPC](https://www.cp
 
 ```r
 cpc.tele <- read.tele()
-ind.years <- which(cpc.tele$Month==1 & cpc.tele$Year <=2010)
+ind.years <- which(cpc.tele$Month == 1 & cpc.tele$Year <= 2010)
 nao.cpc <- cpc.tele$NAO[ind.years]
 # add CPC-NAO to plot
-par(new=T)
-plot(years, nao.cpc, ty="l", lty=2, col="grey", ylim=c(-2.5,2), ylab=NA, xlab=NA)
+par(new = TRUE)
+plot(years, nao.cpc, ty = "l", lty = 2, col = "grey", ylim = c(-2.5, 2), ylab = NA, xlab = NA)
 ```
 
 <img src="https://github.com/SantanderMetGroup/climate4R.indices/blob/devel/man/example/ts_nao_Jan.png" height="250" />
